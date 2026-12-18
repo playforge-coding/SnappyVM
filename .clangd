@@ -1,0 +1,8 @@
+CompileFlags:
+  CompilationDatabase: .vscode
+
+---
+If:
+  PathMatch: .*\.(cpp|cc|cxx|cppm|hpp|hh|hxx)$
+CompileFlags:
+  Add: [-std=c++23]
