@@ -1,0 +1,29 @@
+on: [push]
+jobs:
+  print-content:
+    runs-on: debian-trixie
+    env:
+      XMAKE_ROOT: y
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup xmake
+        uses: https://github.com/xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Install more tools
+        run: apt-get update && apt-get install -y build-essential clang clang-tools libc++-dev libc++abi-dev cmake ninja-build
+
+      - name: Compile code
+        run: xmake -y
+
+      - name: Create tarball
+        run: xmake install -o dist && tar -cJf dist.tar.xz dist/
+
+      - name: Upload tarball
+        uses: actions/upload-artifact@v3
+        with:
+          name: dist
+          path: dist.tar.xz
